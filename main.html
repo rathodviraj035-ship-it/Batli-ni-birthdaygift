@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdce8, #ff9bb3);
+    color: white;
+    text-align: center;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    margin-top: 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.grid img {
+    width: 100%;
+    border-radius: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="section active" id="page1">
+    <h1>I made something for you…</h1>
+    <button onclick="showPage('song')">YES 💖</button>
+</div>
+
+<!-- SONG PAGE -->
+<div class="section" id="song">
+    <h2>Now Playing 💖</h2>
+
+    <div class="grid">
+        <img src="img1.jpg">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+    </div>
+
+    <h3>Your Song 🎶</h3>
+
+    <button onclick="playMusic()">Play ▶</button>
+    <button onclick="showPage('final')">Continue 💌</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="section" id="final">
+    <h1>Happy Birthday 💖</h1>
+    <p>You mean a lot to me. Don’t forget that.</p>
+</div>
+
+<audio id="music" loop>
+    <source src="song.m4a" type="audio/mpeg">
+</audio>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+function showPage(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function playMusic() {
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
